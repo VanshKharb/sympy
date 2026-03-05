@@ -305,3 +305,11 @@ def test_floor_ceiling():
 
     assert refine(floor(floor(x)+ floor(y))) == floor(x) + floor(y)
     assert refine(ceiling(ceiling(x) - ceiling(y))) == ceiling(x) - ceiling(y)
+
+def test_conjugate():
+    from sympy.core.symbol import Symbol
+    from sympy.functions.elementary.complexes import conjugate
+    x = Symbol('x')
+    assert refine(conjugate(x), Q.real(x)) == x
+    assert refine(conjugate(x), Q.imaginary(x)) == -x
+
